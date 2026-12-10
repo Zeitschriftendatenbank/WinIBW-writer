@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Writer</title>
+    <link rel="stylesheet" type="text/css" href="./writer_dialog.css" />
+    <script src="./W4DialogFunctions.js"></script>
+    <script src="./writer_dialog.js"></script>
+    <script>setTimeout(function () { onLoad(); }, 400);</script>
+</head>
+
+<body>
+    <h2>Suche und Ersetze in einem Set</h2>
+    <div class="tab">
+        <button type="button" class="tablinks active" id="tabErsetzen" onclick="openTab(event, 'panelErsetzen')">Suchen
+            und Ersetzen</button>
+        <button type="button" class="tablinks" id="tabErgaenzen"
+            onclick="openTab(event, 'panelErgaenzen')">Erg&auml;nzen von Feldern</button>
+        <button type="button" class="tablinks" id="tabLoeschen" onclick="openTab(event, 'panelLoeschen')">L&ouml;schen
+            von Feldern</button>
+    </div>
+    <form id="sucheErsetzeForm" onsubmit="return starteAktion(event);">
+        <input type="hidden" id="aktion" name="aktion" value="ersetzen" />
+        <div class="tabcontent" id="panelErsetzen">
+            <fieldset>
+                <legend>Was soll gesucht und ersetzt werden?</legend>
+                <label><span>Suche:</span><input id="idSuche" name="idSuche" /></label>
+                <label><span>Ersetze:</span><input id="idErsetze" name="idErsetze" /></label>
+                <fieldset>
+                    <legend>Optionen</legend>
+                    <label><input type="checkbox" id="idCheckboxSuche" name="idCheckboxSuche" /> regul&auml;ren Ausdruck
+                        einschlie&szlig;lich Kategorie verwenden</label>
+                    <label><input type="checkbox" id="idCheckboxEval" name="idCheckboxEval" /> Ersetzung als Ausdruck
+                        auswerten (z.B. \n => Zeilenumbruch etc.)</label>
+                </fieldset>
+            </fieldset>
+            <fieldset class="grid">
+                <legend>In welchen Feldern soll gesucht und ersetzt werden?</legend>
+                <label class="form-row"><span>Kategorie von:</span><input id="idKategorie1" name="idKategorie1" /></label>
+                <label class="form-row"><span>Kategorie bis:</span><input id="idKategorie2" name="idKategorie2" /></label>
+            </fieldset>
+            <fieldset>
+                <legend>Bedingungen</legend>
+                <fieldset>
+                    <legend>Ersetze nur, wenn im selben Feld auch dieser Text vorkommt</legend>
+                    <input id="idBedingung1" name="idBedingung1" />
+                    <label><input type="checkbox" id="idCheckboxBedingungen1" name="idCheckboxBedingungen1" />regul&auml;ren Ausdruck verwenden</label>
+                </fieldset>
+                <fieldset class="checkbox-group">
+                    <legend>Ersetze in demselben Lokal- bzw. Exemplarsatz,</legend>
+                    <label class="form-row"><span>wenn in Kategorie:</span><input id="idBedingung2Kat" name="idBedingung2Kat" /></label>
+                    <label class="form-row"><span>dieser Text vorkommt:</span><input id="idBedingung2Inhalt" name="idBedingung2Inhalt" /></label>
+                    <label><input type="checkbox" id="idCheckboxBedingungen2" name="idCheckboxBedingungen2" /> Bedingung 2
+                        als regul&auml;ren Ausdruck verwenden</label>
+                </fieldset>
+            </fieldset>
+            
+            <fieldset class="checkbox-group">
+                <legend>Sucheinstellungen</legend>
+                <label><input type="checkbox" id="idCheckboxWort" name="idCheckboxWort" /> als Wort</label>
+                <label><input type="checkbox" id="idCheckboxCase" name="idCheckboxCase" /> Gro&szlig;-/Kleinschreibung
+                    beachten</label>
+                <label><input type="checkbox" id="idCheckboxProtokoll" name="idCheckboxProtokoll" /> Protokolldatei
+                    erstellen</label>
+            </fieldset>
+        </div>
+        <div class="tabcontent" id="panelErgaenzen" hidden>
+            <fieldset>
+                <legend>Erg&auml;nzen von Feldern</legend>
+                <label class="form-row"><span>Wenn in Kategorie:</span><input id="idWennKat" name="idWennKat" /></label>
+                <label class="form-row"><span>dieser Text vorkommt:</span><input id="idWennText" name="idWennText" /></label>
+                <label class="form-row"><span>dann erg&auml;nze Kategorie:</span><input id="idDannKat" name="idDannKat" /></label>
+                <label class="form-row"><span>mit diesem Text:</span><input id="idDannText" name="idDannText" /></label>
+            </fieldset>
+        </div>
+        <div class="tabcontent" id="panelLoeschen" hidden>
+            <fieldset>
+                <legend>L&ouml;schen von Feldern</legend>
+                <label class="form-row"><span>L&ouml;sche Kategorie:</span><input id="idLoescheKat" name="idLoescheKat" /></label>
+                <label class="form-row"><span>wenn dieser Text vorkommt:</span><input id="idLoescheText" name="idLoescheText" /></label>
+            </fieldset>
+        </div>
+        <p id="idHinweisSetsize"></p>
+        <p id="idErgebnis" hidden></p>
+        <div class="boxRight">
+            <button type="button" onclick="allesZuruecksetzen();">Alles zur&uuml;cksetzen</button>
+            <button type="submit" id="idButtonStart">Set bearbeiten</button>
+            <button type="button" onclick="onCancel();">Abbrechen</button>
+        </div>
+    </form>
+</body>
+
+</html>

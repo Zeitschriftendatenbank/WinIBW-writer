@@ -1,0 +1,4 @@
+source=writer/writer_dialog.html, destination=%APPDATA%\OCLC\WinIBW4\writer\writer_dialog.html
+source=writer/writer_dialog.js, destination=%APPDATA%\OCLC\WinIBW4\writer\writer_dialog.js
+source=writer/writer_dialog.css, destination=%APPDATA%\OCLC\WinIBW4\writer\writer_dialog.css
+source=writer/W4DialogFunctions.js, destination=%APPDATA%\OCLC\WinIBW4\writer\W4DialogFunctions.js
